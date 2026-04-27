@@ -1,11 +1,11 @@
-/* Reset */
+
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-/* Variables */
+
 :root {
   --sky-deep: #0a0e1a;
   --sky-mid: #0f1b35;
@@ -21,7 +21,7 @@
   --blur: blur(20px);
 }
 
-/* Base */
+
 html, body {
   min-height: 100vh;
   font-family: 'DM Sans', sans-serif;
@@ -30,7 +30,7 @@ html, body {
   overflow-x: hidden;
 }
 
-/* Background glow */
+
 body::before {
   content: '';
   position: fixed;
@@ -42,7 +42,7 @@ body::before {
   z-index: 0;
 }
 
-/* Stars */
+
 body::after {
   content: '';
   position: fixed;
@@ -54,7 +54,7 @@ body::after {
   z-index: 0;
 }
 
-/* Layout */
+
 .container {
   position: relative;
   z-index: 1;
@@ -63,7 +63,7 @@ body::after {
   padding: 40px 20px 60px;
 }
 
-/* Header */
+
 .header {
   text-align: center;
   margin-bottom: 36px;
@@ -85,7 +85,7 @@ body::after {
   margin-top: 5px;
 }
 
-/* Search */
+
 .search-wrap {
   display: flex;
   gap: 10px;
@@ -112,7 +112,7 @@ body::after {
   cursor: pointer;
 }
 
-/* Error */
+
 .error-msg {
   text-align: center;
   color: red;
@@ -120,7 +120,7 @@ body::after {
   margin-bottom: 10px;
 }
 
-/* Loader */
+
 .loader {
   text-align: center;
   display: none;
@@ -135,7 +135,6 @@ body::after {
   animation: spin 1s linear infinite;
 }
 
-/* Card */
 .weather-card {
   display: none;
   background: var(--card-bg);
@@ -144,7 +143,7 @@ body::after {
   border-radius: 20px;
 }
 
-/* City */
+
 .city-row {
   display: flex;
   justify-content: space-between;
@@ -165,7 +164,7 @@ body::after {
   color: var(--muted);
 }
 
-/* Temperature */
+
 .temp-hero {
   display: flex;
   align-items: center;
@@ -187,7 +186,7 @@ body::after {
   color: var(--aurora-cyan);
 }
 
-/* Grid */
+
 .stats-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -209,14 +208,13 @@ body::after {
   font-size: 1.2rem;
 }
 
-/* Divider */
 .divider {
   height: 1px;
   background: var(--card-border);
   margin: 15px 0;
 }
 
-/* Min Max */
+
 .minmax-row {
   display: flex;
   justify-content: space-between;
@@ -231,7 +229,7 @@ body::after {
   font-weight: bold;
 }
 
-/* Recent */
+
 .recent-section {
   margin-top: 20px;
   display: none;
@@ -250,7 +248,6 @@ body::after {
   cursor: pointer;
 }
 
-/* Animation */
 @keyframes spin {
   to {
     transform: rotate(360deg);
