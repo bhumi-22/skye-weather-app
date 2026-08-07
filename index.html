@@ -1,106 +1,14 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Skye — Weather App</title>
-
-  
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
-
-  
-  <link rel="stylesheet" href="style.css">
-</head>
-
-<body>
-  <div class="container">
-
-    <div class="header">
-      <div class="logo">Skye</div>
-      <div class="tagline">Real-time weather intelligence</div>
-    </div>
-
-   <div class="search-wrap">
-  <input class="search-input" id="cityInput" type="text" placeholder="Search any city..." autocomplete="off"/>
-  <button class="search-btn" onclick="fetchWeather()">Search</button>
-  <button class="search-btn" onclick="getLocationWeather()">📍</button>
-   </div>
-
-    <div class="error-msg" id="errorMsg">❌ City not found. Please try again.</div>
-
-    <div class="loader" id="loader">
-      <div class="loader-ring"></div>
-    </div>
-
-    <div class="weather-card" id="weatherCard">
-      <div class="city-row">
-        <div>
-          <div class="city-name" id="cityName">—</div>
-          <div class="country-badge" id="countryName">—</div>
-        </div>
-        <div class="date-time" id="dateTime">—</div>
-      </div>
-
-      <div class="temp-hero">
-        <div class="weather-icon" id="weatherIcon">🌤️</div>
-        <div class="temp-block">
-          <div class="temp-main" id="tempMain">—</div>
-          <div class="feels-like" id="feelsLike">—</div>
-        </div>
-      </div>
-
-      <div class="description" id="weatherDesc">—</div>
-
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-icon">💧</div>
-          <div class="stat-label">Humidity</div>
-          <div class="stat-value" id="humidity">—</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-icon">🌬️</div>
-          <div class="stat-label">Wind Speed</div>
-          <div class="stat-value" id="windSpeed">—</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-icon">👁️</div>
-          <div class="stat-label">Visibility</div>
-          <div class="stat-value" id="visibility">—</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-icon">🌡️</div>
-          <div class="stat-label">Pressure</div>
-          <div class="stat-value" id="pressure">—</div>
-        </div>
-      </div>
-
-      <div class="divider"></div>
-
-      <div class="minmax-row">
-        <div class="minmax-item">
-          <div class="minmax-label">Min Temp</div>
-          <div class="minmax-val min" id="tempMin">—</div>
-        </div>
-        <div class="minmax-item">
-          <div class="minmax-label">Feels Like</div>
-          <div class="minmax-val" id="feelsLike2">—</div>
-        </div>
-        <div class="minmax-item">
-          <div class="minmax-label">Max Temp</div>
-          <div class="minmax-val max" id="tempMax">—</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="recent-section" id="recentSection">
-      <div class="recent-title">Recent Searches</div>
-      <div class="recent-chips" id="recentChips"></div>
-    </div>
-    
-    <div class="attribution">Powered by OpenWeatherMap API</div>
-  </div>
-
-  <!-- JS -->
-  <script src="script.js"></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Skye weather dashboard with forecasts and AI-style guidance." />
+    <title>Skye Weather Dashboard</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>
+

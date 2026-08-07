@@ -230,6 +230,62 @@ body::after {
 }
 
 
+.agent-card {
+  margin-top: 20px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+}
+
+.agent-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.agent-title {
+  font-weight: 700;
+}
+
+.agent-status {
+  font-size: 0.75rem;
+  color: var(--aurora-cyan);
+}
+
+.agent-input-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.agent-input {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--card-border);
+  background: rgba(255,255,255,0.04);
+  color: var(--white);
+  outline: none;
+}
+
+.agent-btn {
+  border: none;
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: linear-gradient(135deg, var(--aurora-blue), var(--aurora-cyan));
+  color: #02111f;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.agent-response {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--white);
+}
+
 .recent-section {
   margin-top: 20px;
   display: none;

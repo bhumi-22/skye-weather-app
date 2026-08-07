@@ -18,6 +18,7 @@ const weatherIcons = {
 };
 
 let recentSearches = JSON.parse(localStorage.getItem("skye_recent") || "[]");
+let currentWeatherSnapshot = null;
 
 function renderRecent() {
   const section = document.getElementById("recentSection");
@@ -47,6 +48,60 @@ function addRecent(city) {
 function searchCity(city) {
   document.getElementById("cityInput").value = city;
   fetchWeather();
+}
+
+function formatWeatherSummary() {
+  if (!currentWeatherSnapshot) {
+    return "Search for a city first so I can help you plan around the weather.";
+  }
+
+  const { city, country, temp, feelsLike, desc, humidity, wind, visibility } = currentWeatherSnapshot;
+  return `In ${city}, ${country}, it is ${desc.toLowerCase()} with ${Math.round(temp)}°C and feels like ${Math.round(feelsLike)}°C. Humidity is ${humidity}%, wind is ${wind} km/h, and visibility is ${visibility} km.`;
+}
+
+function getAgentResponse(prompt) {
+  const normalized = (prompt || "").toLowerCase();
+
+  if (!currentWeatherSnapshot) {
+    return "Search for a city first so I can help you plan around the weather.";
+  }
+
+  if (normalized.includes("wear") || normalized.includes("outfit") || normalized.includes("clothes")) {
+    if (currentWeatherSnapshot.temp >= 25) {
+      return `A light shirt, shorts, and sunglasses would feel right in ${currentWeatherSnapshot.city} today.`;
+    }
+    if (currentWeatherSnapshot.temp >= 15) {
+      return `A light jacket and comfortable layers would work well in ${currentWeatherSnapshot.city} today.`;
+    }
+    return `A warm coat, scarf, and boots would be smart in ${currentWeatherSnapshot.city} today.`;
+  }
+
+  if (normalized.includes("plan") || normalized.includes("activity") || normalized.includes("outside")) {
+    if (currentWeatherSnapshot.desc.includes("rain") || currentWeatherSnapshot.desc.includes("cloud")) {
+      return `It looks better for an indoor plan in ${currentWeatherSnapshot.city}, though a compact umbrella would still be handy.`;
+    }
+    return `The conditions look friendly for a walk, picnic, or outdoor time in ${currentWeatherSnapshot.city}.`;
+  }
+
+  return `Skye says: ${formatWeatherSummary()}`;
+}
+
+function updateAgentResponse(message) {
+  const responseBox = document.getElementById("agentResponse");
+  if (responseBox) {
+    responseBox.textContent = message;
+  }
+}
+
+function handleAgentPrompt() {
+  const input = document.getElementById("agentPrompt");
+  if (!input) return;
+
+  const prompt = input.value.trim();
+  if (!prompt) return;
+
+  updateAgentResponse(getAgentResponse(prompt));
+  input.value = "";
 }
 
 function getDateTime() {
@@ -107,6 +162,19 @@ async function fetchWeather() {
       Math.round(data.main.temp_min) + "°C";
     document.getElementById("tempMax").textContent =
       Math.round(data.main.temp_max) + "°C";
+
+    currentWeatherSnapshot = {
+      city: data.name,
+      country: data.sys.country,
+      temp: data.main.temp,
+      feelsLike: data.main.feels_like,
+      desc: data.weather[0].description,
+      humidity: data.main.humidity,
+      wind: Math.round(data.wind.speed * 3.6),
+      visibility: (data.visibility / 1000).toFixed(1),
+    };
+
+    updateAgentResponse(getAgentResponse("summary"));
 
     loader.style.display = "none";
     card.style.display = "block";
@@ -174,6 +242,19 @@ async function getLocationWeather() {
         document.getElementById("tempMax").textContent =
           Math.round(data.main.temp_max) + "°C";
 
+        currentWeatherSnapshot = {
+          city: data.name,
+          country: data.sys.country,
+          temp: data.main.temp,
+          feelsLike: data.main.feels_like,
+          desc: data.weather[0].description,
+          humidity: data.main.humidity,
+          wind: Math.round(data.wind.speed * 3.6),
+          visibility: (data.visibility / 1000).toFixed(1),
+        };
+
+        updateAgentResponse(getAgentResponse("summary"));
+
         loader.style.display = "none";
         card.style.display = "block";
       } catch {
@@ -190,6 +271,11 @@ async function getLocationWeather() {
 }
 document.getElementById("cityInput").addEventListener("keydown", (e) => {
   if (e.key === "Enter") fetchWeather();
+});
+
+document.getElementById("agentSend").addEventListener("click", handleAgentPrompt);
+document.getElementById("agentPrompt").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") handleAgentPrompt();
 });
 
 renderRecent();
